@@ -79,14 +79,14 @@ export default function App() {
           toastOptions={{
             duration: 4000,
             style: {
-              background: '#161b27',
+              background: '#0d0d0d',
               color: '#e2e8f0',
-              border: '1px solid #1e2738',
+              border: '1px solid #242424',
               borderRadius: '10px',
               fontSize: '14px',
             },
-            success: { iconTheme: { primary: '#22c55e', secondary: '#161b27' } },
-            error: { iconTheme: { primary: '#ef4444', secondary: '#161b27' } },
+            success: { iconTheme: { primary: '#22c55e', secondary: '#0d0d0d' } },
+            error: { iconTheme: { primary: '#ef4444', secondary: '#0d0d0d' } },
           }}
         />
       </AuthProvider>

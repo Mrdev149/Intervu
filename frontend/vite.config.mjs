@@ -5,6 +5,7 @@ export default defineConfig({
     loader: 'jsx',
     include: /src\/.*\.[jt]sx?$/,
     exclude: [],
+    jsx: 'automatic',
   },
   optimizeDeps: {
     esbuildOptions: {

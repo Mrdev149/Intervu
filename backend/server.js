@@ -9,6 +9,9 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const authRoutes       = require('./routes/auth');
 const userRoutes       = require('./routes/user');
+const resumeRoutes     = require('./routes/resume');
+const interviewRoutes  = require('./routes/interview');
+const evaluationRoutes = require('./routes/evaluation');
 
 const app = express();
 
@@ -32,6 +35,9 @@ app.use(morgan('dev'));
 
 app.use('/api/auth',       authRoutes);
 app.use('/api/user',       userRoutes);
+app.use('/api/resume',     resumeRoutes);
+app.use('/api/interview',  interviewRoutes);
+app.use('/api/evaluation', evaluationRoutes);
 
 app.get('/health', (req, res) =>
   res.json({ status: 'ok', timestamp: new Date().toISOString() })

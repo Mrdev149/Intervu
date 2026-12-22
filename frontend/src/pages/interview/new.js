@@ -5,15 +5,15 @@ import toast from 'react-hot-toast';
 import clsx from 'clsx';
 
 const types = [
-  { id: 'mixed',     label: 'Mixed',     desc: 'Technical + Behavioral (Recommended)', icon: '🎯' },
-  { id: 'technical', label: 'Technical', desc: 'Focus on coding & system design',       icon: '💻' },
-  { id: 'behavioral',label: 'Behavioral',desc: 'STAR questions, leadership, teamwork',  icon: '🤝' },
+  { id: 'mixed',     label: 'Mixed',     desc: 'Technical + Behavioral (Recommended)' },
+  { id: 'technical', label: 'Technical', desc: 'Focus on coding & system design' },
+  { id: 'behavioral',label: 'Behavioral',desc: 'STAR questions, leadership, teamwork' },
 ];
 
 const difficulties = [
-  { id: 'easy',   label: 'Entry Level', desc: 'Fundamentals & basics',     color: 'text-green-400' },
-  { id: 'medium', label: 'Mid Level',   desc: 'Practical application',      color: 'text-amber-400' },
-  { id: 'hard',   label: 'Senior',      desc: 'System design & advanced',   color: 'text-red-400' },
+  { id: 'easy',   label: 'Entry Level', color: 'text-green-400' },
+  { id: 'medium', label: 'Mid Level',   color: 'text-amber-400' },
+  { id: 'hard',   label: 'Senior',      color: 'text-red-400' },
 ];
 
 export default function NewInterviewPage() {
@@ -25,7 +25,6 @@ export default function NewInterviewPage() {
   const [selectedResume, setResume] = useState(queryResumeId || '');
   const [interviewType, setType]    = useState('mixed');
   const [difficulty, setDiff]       = useState('medium');
-  const [jobRole, setJobRole]       = useState('');
   const [questions, setQuestions]   = useState(8);
   const [loading, setLoading]       = useState(false);
 
@@ -49,7 +48,6 @@ export default function NewInterviewPage() {
         resumeId:      selectedResume,
         interviewType,
         difficulty,
-        jobRole:       jobRole.trim() || undefined,
         totalQuestions: questions,
       });
       toast.success('Interview created!');
@@ -107,14 +105,6 @@ export default function NewInterviewPage() {
           )}
         </section>
 
-        {/* Job Role */}
-        <section className="bg-surface-card border border-surface-border rounded-2xl p-6">
-          <h2 className="font-display font-semibold text-white mb-4">Target Role <span className="text-slate-500 font-normal text-sm">(optional)</span></h2>
-          <input type="text" value={jobRole} onChange={(e) => setJobRole(e.target.value)}
-            placeholder="e.g. Senior React Developer, Data Scientist..."
-            className="w-full bg-surface border border-surface-border text-slate-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors" />
-        </section>
-
         {/* Interview Type */}
         <section className="bg-surface-card border border-surface-border rounded-2xl p-6">
           <h2 className="font-display font-semibold text-white mb-4">Interview Type</h2>
@@ -127,7 +117,6 @@ export default function NewInterviewPage() {
                 )}>
                 <input type="radio" name="type" checked={interviewType === t.id}
                   onChange={() => setType(t.id)} className="sr-only" />
-                <span className="text-xl">{t.icon}</span>
                 <div>
                   <p className="text-sm font-semibold text-slate-200">{t.label}</p>
                   <p className="text-xs text-slate-500">{t.desc}</p>
@@ -150,7 +139,6 @@ export default function NewInterviewPage() {
                 <input type="radio" name="diff" checked={difficulty === d.id}
                   onChange={() => setDiff(d.id)} className="sr-only" />
                 <p className={clsx('text-sm font-semibold', d.color)}>{d.label}</p>
-                <p className="text-xs text-slate-500">{d.desc}</p>
               </label>
             ))}
           </div>
@@ -180,7 +168,7 @@ export default function NewInterviewPage() {
               Generating Questions...
             </>
           ) : (
-            <>🚀 Start Interview</>
+            <>Start Interview</>
           )}
         </button>
       </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import toast from 'react-hot-toast';
+import Logo from '../../components/Logo';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       await register(form.name, form.email, form.password);
-      toast.success('Account created! Welcome 🎉');
+      toast.success('Account created! Welcome');
       navigate('/dashboard');
     } catch (err) {
       toast.error(err.response?.data?.error || 'Registration failed');
@@ -42,13 +43,7 @@ export default function RegisterPage() {
 
       <div className="w-full max-w-md animate-fade-in">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-600 mb-4">
-            <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H4a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-1" />
-            </svg>
-          </div>
-          <h1 className="text-3xl font-display font-bold text-white">InterviewAI</h1>
+          <Logo className="justify-center mb-4 [&>span]:text-3xl" />
           <p className="text-slate-400 mt-1 text-sm">Create your free account</p>
         </div>
 

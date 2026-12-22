@@ -17,7 +17,6 @@ const userSchema = new mongoose.Schema(
 
     isActive:    { type: Boolean, default: true },
     lastLoginAt: { type: Date },
-    isDemo:      { type: Boolean, default: false }, 
   },
   { timestamps: true }
 );

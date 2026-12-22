@@ -25,8 +25,8 @@ h1, h2, h3, h4, h5 {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar       { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #0f1117; }
-::-webkit-scrollbar-thumb { background: #1e2738; border-radius: 3px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #242424; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #3f42cf; }
 
 /* Waveform bars animation */
@@ -54,7 +54,7 @@ h1, h2, h3, h4, h5 {
 
 /* Glass card */
 .glass {
-  background: rgba(22, 27, 39, 0.8);
+  background: rgba(13, 13, 13, 0.8);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(30, 39, 56, 0.8);
+  border: 1px solid rgba(36, 36, 36, 0.8);
 }

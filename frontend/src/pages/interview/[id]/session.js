@@ -4,6 +4,7 @@ import { interviewAPI } from '../../../utils/api';
 import { useAudioRecorder } from '../../../hooks/useAudioRecorder';
 import { useSpeechSynthesis } from '../../../hooks/useSpeechSynthesis';
 import { useAntiCheat } from '../../../hooks/useAntiCheat';
+import Logo from '../../../components/Logo';
 import toast from 'react-hot-toast';
 import clsx from 'clsx';
 
@@ -14,8 +15,7 @@ export default function InterviewSessionPage() {
   const [interview, setInterview]   = useState(null);
   const [currentQ, setCurrentQ]     = useState(null);
   const [qIndex, setQIndex]         = useState(0);
-  const [inputMode, setInputMode]   = useState('text');
-  const [textAnswer, setTextAnswer] = useState('');
+  const [transcription, setTranscription] = useState('');
   const [evaluation, setEvaluation] = useState(null);
   const [phase, setPhase]           = useState('loading');
   const [submitting, setSubmitting] = useState(false);
@@ -33,7 +33,7 @@ export default function InterviewSessionPage() {
   useEffect(() => {
     setWarningCallback((msg, count) => {
       setTabWarning({ msg, count });
-      if (count >= 3) toast.error('⚠️ Multiple tab switches detected');
+      if (count >= 3) toast.error('Multiple tab switches detected');
       setTimeout(() => setTabWarning(null), 4000);
     });
   }, [setWarningCallback]);
@@ -71,7 +71,7 @@ export default function InterviewSessionPage() {
   const loadQuestion = useCallback(async (idx) => {
     setPhase('question');
     setEvaluation(null);
-    setTextAnswer('');
+    setTranscription('');
     // Reset recorder without calling hook methods in dep array
     recorder.reset();
     tts.cancel();
@@ -110,26 +110,6 @@ export default function InterviewSessionPage() {
     }
   };
 
-  const submitTextAnswer = async () => {
-    if (!textAnswer.trim()) return toast.error('Please type your answer first');
-    clearInterval(timerRef.current);
-    setSubmitting(true);
-    try {
-      const res = await interviewAPI.submitAnswer(id, {
-        questionId:    currentQ.id,
-        answer:        textAnswer,
-        questionIndex: qIndex,
-        timeTaken:     120 - timeLeft,
-      });
-      setEvaluation(res.data.evaluation);
-      setPhase('evaluated');
-    } catch (err) {
-      toast.error(err.response?.data?.error || 'Failed to submit answer');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   const submitVoiceAnswer = async () => {
     if (!recorder.audioBlob) return toast.error('No recording found');
     clearInterval(timerRef.current);
@@ -143,7 +123,7 @@ export default function InterviewSessionPage() {
 
     try {
       const res = await interviewAPI.submitAudio(id, formData);
-      setTextAnswer(res.data.transcription || '');
+      setTranscription(res.data.transcription || '');
       setEvaluation(res.data.evaluation);
       setPhase('evaluated');
     } catch (err) {
@@ -169,7 +149,7 @@ export default function InterviewSessionPage() {
       setQIndex(nextIdx);
       loadQuestion(nextIdx);
     }
-  }, [id, qIndex, interview, loadQuestion, router]);
+  }, [id, qIndex, interview, loadQuestion, navigate]);
 
   // ── Render ────────────────────────────────────────────────────────────────
   if (phase === 'loading') {
@@ -197,11 +177,7 @@ export default function InterviewSessionPage() {
       {/* Top bar */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-surface-card/95 backdrop-blur border-b border-surface-border px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center">
-            <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18" />
-            </svg>
-          </div>
+          <Logo compact />
           <p className="text-sm font-medium text-white truncate max-w-[200px]">
             {interview?.title || 'Mock Interview'}
           </p>
@@ -226,7 +202,7 @@ export default function InterviewSessionPage() {
       {/* Anti-cheat warning */}
       {tabWarning && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-red-900/90 border border-red-500 text-red-200 px-5 py-2.5 rounded-xl text-sm font-medium animate-slide-up">
-          ⚠️ {tabWarning.msg}
+          Warning: {tabWarning.msg}
         </div>
       )}
 
@@ -236,25 +212,14 @@ export default function InterviewSessionPage() {
         {/* ── READY ── */}
         {phase === 'ready' && (
           <div className="flex flex-col items-center justify-center min-h-[60vh] text-center animate-fade-in">
-            <div className="w-20 h-20 rounded-3xl bg-brand-600/20 flex items-center justify-center mb-6 text-4xl">🎯</div>
+            <div className="w-20 h-20 rounded-3xl bg-brand-600/20 flex items-center justify-center mb-6 text-sm font-semibold text-brand-400">Interview</div>
             <h2 className="text-3xl font-display font-bold text-white mb-2">Ready to Begin?</h2>
             <p className="text-slate-400 mb-1">{totalQs} questions · {interview?.difficulty} difficulty · {interview?.interviewType}</p>
             <p className="text-slate-500 text-sm mb-8 max-w-sm">You have 2 minutes per question. AI evaluates each answer in real time.</p>
             <div className="w-full max-w-xs space-y-3">
-              <div className="flex gap-2">
-                {['text', 'voice'].map((m) => (
-                  <button key={m} onClick={() => setInputMode(m)}
-                    className={clsx('flex-1 py-2.5 rounded-xl text-sm font-medium border transition-colors',
-                      inputMode === m
-                        ? 'border-brand-500 bg-brand-600/20 text-brand-400'
-                        : 'border-surface-border text-slate-400 hover:bg-surface-hover')}>
-                    {m === 'text' ? '⌨️ Type answers' : '🎙️ Voice answers'}
-                  </button>
-                ))}
-              </div>
               <button onClick={startInterview}
                 className="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-2xl text-lg transition-colors">
-                Start Interview 🚀
+                Start Interview
               </button>
             </div>
           </div>
@@ -288,43 +253,7 @@ export default function InterviewSessionPage() {
             </div>
 
             {phase === 'answering' && (
-              <>
-                <div className="flex gap-2 mb-4">
-                  {['text', 'voice'].map((m) => (
-                    <button key={m} onClick={() => { setInputMode(m); recorder.reset(); }}
-                      className={clsx('px-4 py-1.5 rounded-lg text-sm font-medium border transition-colors',
-                        inputMode === m
-                          ? 'border-brand-500 bg-brand-600/20 text-brand-400'
-                          : 'border-surface-border text-slate-400 hover:bg-surface-hover')}>
-                      {m === 'text' ? '⌨️ Type' : '🎙️ Voice'}
-                    </button>
-                  ))}
-                </div>
-
-                {inputMode === 'text' ? (
-                  <div>
-                    <textarea
-                      value={textAnswer}
-                      onChange={(e) => setTextAnswer(e.target.value)}
-                      placeholder="Type your answer here…"
-                      rows={6}
-                      className="w-full bg-surface-card border border-surface-border text-slate-100 rounded-xl p-4 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 resize-none transition-colors"
-                    />
-                    <div className="flex gap-3 mt-3">
-                      <button onClick={submitTextAnswer} disabled={submitting || !textAnswer.trim()}
-                        className="flex-1 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition-colors flex items-center justify-center gap-2">
-                        {submitting ? (
-                          <><svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg> Evaluating…</>
-                        ) : 'Submit Answer'}
-                      </button>
-                      <button onClick={goToNext} disabled={submitting}
-                        className="px-4 py-3 text-slate-400 hover:text-slate-200 text-sm border border-surface-border rounded-xl hover:bg-surface-hover transition-colors disabled:opacity-40">
-                        Skip
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="text-center">
+              <div className="text-center">
                     {recorder.error && (
                       <p className="text-red-400 text-sm mb-4 bg-red-400/10 px-4 py-2 rounded-xl">{recorder.error}</p>
                     )}
@@ -370,9 +299,7 @@ export default function InterviewSessionPage() {
                     <button onClick={goToNext} className="text-slate-500 hover:text-slate-300 text-sm">
                       Skip this question
                     </button>
-                  </div>
-                )}
-              </>
+              </div>
             )}
           </div>
         )}
@@ -401,7 +328,7 @@ export default function InterviewSessionPage() {
 
               {evaluation.strengths?.length > 0 && (
                 <div className="mb-3">
-                  <p className="text-xs font-semibold text-green-400 mb-1.5">✓ Strengths</p>
+                  <p className="text-xs font-semibold text-green-400 mb-1.5">Strengths</p>
                   <ul className="space-y-1">
                     {evaluation.strengths.map((s, i) => (
                       <li key={i} className="text-xs text-slate-400 flex gap-2"><span className="text-green-500">•</span>{s}</li>
@@ -421,16 +348,16 @@ export default function InterviewSessionPage() {
               )}
             </div>
 
-            {textAnswer && (
+            {transcription && (
               <div className="bg-surface-card border border-surface-border rounded-xl p-4 mb-4">
                 <p className="text-xs text-slate-500 mb-1.5 font-medium">Your Answer</p>
-                <p className="text-sm text-slate-300 leading-relaxed">{textAnswer}</p>
+                <p className="text-sm text-slate-300 leading-relaxed">{transcription}</p>
               </div>
             )}
 
             <button onClick={goToNext}
               className="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-2xl transition-colors">
-              {qIndex + 1 >= totalQs ? '🏁 Complete Interview' : `Next Question → (${qIndex + 2}/${totalQs})`}
+              {qIndex + 1 >= totalQs ? 'Complete Interview' : `Next Question (${qIndex + 2}/${totalQs})`}
             </button>
           </div>
         )}

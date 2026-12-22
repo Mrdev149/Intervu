@@ -6,10 +6,10 @@ import { formatDistanceToNow } from 'date-fns';
 import clsx from 'clsx';
 
 const REC_STYLES = {
-  strong_hire: { label: 'Strong Hire 🚀', bg: 'bg-green-400/10',  border: 'border-green-400/30', text: 'text-green-400' },
-  hire:        { label: 'Hire ✅',         bg: 'bg-blue-400/10',   border: 'border-blue-400/30',  text: 'text-blue-400'  },
-  borderline:  { label: 'Borderline 🤔',   bg: 'bg-amber-400/10',  border: 'border-amber-400/30', text: 'text-amber-400' },
-  no_hire:     { label: 'Not Yet ❌',       bg: 'bg-red-400/10',    border: 'border-red-400/30',   text: 'text-red-400'   },
+  strong_hire: { label: 'Strong Hire', bg: 'bg-green-400/10',  border: 'border-green-400/30', text: 'text-green-400' },
+  hire:        { label: 'Hire',        bg: 'bg-blue-400/10',   border: 'border-blue-400/30',  text: 'text-blue-400'  },
+  borderline:  { label: 'Borderline',  bg: 'bg-amber-400/10',  border: 'border-amber-400/30', text: 'text-amber-400' },
+  no_hire:     { label: 'Not Yet',      bg: 'bg-red-400/10',    border: 'border-red-400/30',   text: 'text-red-400'   },
 };
 
 function ScoreRing({ score, size = 120 }) {
@@ -21,7 +21,7 @@ function ScoreRing({ score, size = 120 }) {
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="score-ring">
-        <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#1e2738" strokeWidth="8" />
+        <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#242424" strokeWidth="8" />
         <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth="8"
           strokeDasharray={`${dash} ${circ}`} strokeLinecap="round"
           style={{ transition: 'stroke-dasharray 1s ease' }} />
@@ -113,7 +113,7 @@ export default function ReportPage() {
           {/* Integrity */}
           {report.integrity?.tabSwitchCount > 0 && (
             <div className="mt-4 flex items-center gap-2 text-xs text-amber-400 bg-amber-400/10 px-3 py-2 rounded-xl border border-amber-400/20">
-              ⚠️ {report.integrity.tabSwitchCount} tab switch{report.integrity.tabSwitchCount > 1 ? 'es' : ''} detected during the interview
+              Warning: {report.integrity.tabSwitchCount} tab switch{report.integrity.tabSwitchCount > 1 ? 'es' : ''} detected during the interview
             </div>
           )}
         </div>
@@ -123,7 +123,7 @@ export default function ReportPage() {
       <div className="grid md:grid-cols-2 gap-4 mb-6">
         <div className="bg-surface-card border border-surface-border rounded-2xl p-6">
           <h3 className="font-display font-semibold text-white mb-3 flex items-center gap-2">
-            <span className="text-green-400">✓</span> Strengths
+            Strengths
           </h3>
           <ul className="space-y-2">
             {(report.strengths || []).map((s, i) => (
@@ -154,11 +154,11 @@ export default function ReportPage() {
           <h3 className="font-display font-semibold text-white mb-4">Score Per Question</h3>
           <ResponsiveContainer width="100%" height={160}>
             <BarChart data={barData} barSize={20}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e2738" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#242424" />
               <XAxis dataKey="name" stroke="#475569" tick={{ fontSize: 11 }} />
               <YAxis domain={[0, 100]} stroke="#475569" tick={{ fontSize: 11 }} />
               <Tooltip
-                contentStyle={{ background: '#161b27', border: '1px solid #1e2738', borderRadius: 8 }}
+                contentStyle={{ background: '#0d0d0d', border: '1px solid #242424', borderRadius: 8 }}
                 formatter={(v) => [`${v}%`, 'Score']}
               />
               <Bar dataKey="score" fill="#6171f3" radius={[4, 4, 0, 0]} />
@@ -171,7 +171,7 @@ export default function ReportPage() {
           <h3 className="font-display font-semibold text-white mb-4">Performance Profile</h3>
           <ResponsiveContainer width="100%" height={160}>
             <RadarChart data={radarData}>
-              <PolarGrid stroke="#1e2738" />
+              <PolarGrid stroke="#242424" />
               <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 11 }} />
               <Radar name="Score" dataKey="A" stroke="#6171f3" fill="#6171f3" fillOpacity={0.3} />
             </RadarChart>
@@ -258,7 +258,7 @@ export default function ReportPage() {
       <div className="flex gap-3">
         <Link to="/interview/new"
           className="flex-1 text-center bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-2xl transition-colors">
-          Practice Again 🚀
+          Practice Again
         </Link>
         <Link to="/dashboard"
           className="flex-1 text-center bg-surface-card hover:bg-surface-hover text-slate-300 font-semibold py-4 rounded-2xl border border-surface-border transition-colors">

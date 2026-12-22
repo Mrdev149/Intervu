@@ -22,10 +22,10 @@ module.exports = {
           950: '#1e1f4f',
         },
         surface: {
-          DEFAULT: '#0f1117',
-          card:    '#161b27',
-          border:  '#1e2738',
-          hover:   '#1c2333',
+          DEFAULT: '#050505',
+          card:    '#0d0d0d',
+          border:  '#242424',
+          hover:   '#181818',
         },
       },
       fontFamily: {
