@@ -27,6 +27,23 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-surface flex items-center justify-center p-4">
+      <Link
+        to="/"
+        aria-label="Go back to home"
+        className="fixed right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-surface-border bg-surface-card text-slate-400 transition-colors hover:border-brand-500 hover:text-white"
+      >
+        <svg
+          aria-hidden="true"
+          className="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </Link>
+
       {/* Background glow */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-700 opacity-10 rounded-full blur-[120px]" />

@@ -121,6 +121,14 @@ function InterviewPreview() {
 }
 
 export default function HomePage() {
+  const scrollToAbout = (event) => {
+    event.preventDefault();
+    document.getElementById('about')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'end',
+    });
+  };
+
   return (
     <main className="min-h-screen overflow-hidden bg-surface text-slate-100">
       <header className="border-b border-surface-border/70">
@@ -129,7 +137,11 @@ export default function HomePage() {
             <Logo />
           </Link>
           <nav className="flex items-center gap-5 text-sm">
-            <a href="#about" className="hidden text-slate-400 transition-colors hover:text-white sm:block">
+            <a
+              href="#about"
+              onClick={scrollToAbout}
+              className="text-slate-400 transition-colors hover:text-white"
+            >
               About
             </a>
             <Link to="/auth/login" className="text-slate-300 transition-colors hover:text-white">
@@ -192,11 +204,16 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-400">
-              Everything you need
+              About Intervu
             </p>
             <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
-              A smarter way to prepare
+              AI-powered interview practice built around you
             </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+              Intervu turns your resume and target role into realistic voice interviews.
+              Practice naturally, receive instant evaluation, and use clear performance
+              insights to improve before your next opportunity.
+            </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {features.map(({ title, description, icon: Icon }) => (
