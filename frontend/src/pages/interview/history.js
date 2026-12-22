@@ -40,7 +40,7 @@ export default function HistoryPage() {
           <p className="text-slate-400 mt-1">Review your past sessions and track progress.</p>
         </div>
         <Link to="/interview/new"
-          className="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors">
+          className="bg-brand-600 hover:bg-brand-700 text-black text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors">
           + New
         </Link>
       </div>

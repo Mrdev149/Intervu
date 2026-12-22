@@ -9,9 +9,9 @@ export default function Logo({ compact = false, className = '' }) {
       >
         <defs>
           <linearGradient id="intervu-logo" x1="5" y1="27" x2="27" y2="5" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#3b82f6" />
-            <stop offset="0.52" stopColor="#6d5dfc" />
-            <stop offset="1" stopColor="#a855f7" />
+            <stop stopColor="#7caa00" />
+            <stop offset="0.52" stopColor="#a4d900" />
+            <stop offset="1" stopColor="#c8ff00" />
           </linearGradient>
         </defs>
         <path

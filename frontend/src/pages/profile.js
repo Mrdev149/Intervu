@@ -65,7 +65,7 @@ export default function ProfilePage() {
           </div>
 
           <button onClick={handleSave} disabled={saving}
-            className="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-xl transition-colors disabled:opacity-60">
+            className="w-full bg-brand-600 hover:bg-brand-700 text-black font-semibold py-3 rounded-xl transition-colors disabled:opacity-60">
             {saving ? 'Saving...' : 'Save Changes'}
           </button>
         </div>

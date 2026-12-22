@@ -90,7 +90,7 @@ export default function ReportPage() {
           </p>
         </div>
         <Link to="/interview/new"
-          className="hidden md:flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors">
+          className="hidden md:flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-black text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors">
           + New Interview
         </Link>
       </div>
@@ -161,7 +161,7 @@ export default function ReportPage() {
                 contentStyle={{ background: '#0d0d0d', border: '1px solid #242424', borderRadius: 8 }}
                 formatter={(v) => [`${v}%`, 'Score']}
               />
-              <Bar dataKey="score" fill="#6171f3" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="score" fill="#c8ff00" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -173,7 +173,7 @@ export default function ReportPage() {
             <RadarChart data={radarData}>
               <PolarGrid stroke="#242424" />
               <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-              <Radar name="Score" dataKey="A" stroke="#6171f3" fill="#6171f3" fillOpacity={0.3} />
+              <Radar name="Score" dataKey="A" stroke="#c8ff00" fill="#c8ff00" fillOpacity={0.3} />
             </RadarChart>
           </ResponsiveContainer>
         </div>
@@ -257,7 +257,7 @@ export default function ReportPage() {
       {/* Actions */}
       <div className="flex gap-3">
         <Link to="/interview/new"
-          className="flex-1 text-center bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-2xl transition-colors">
+          className="flex-1 text-center bg-brand-600 hover:bg-brand-700 text-black font-bold py-4 rounded-2xl transition-colors">
           Practice Again
         </Link>
         <Link to="/dashboard"

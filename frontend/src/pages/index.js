@@ -149,7 +149,7 @@ export default function HomePage() {
             </Link>
             <Link
               to="/auth/register"
-              className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white transition-colors hover:bg-brand-500"
+              className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-black transition-colors hover:bg-brand-500"
             >
               Sign Up
             </Link>
@@ -175,7 +175,7 @@ export default function HomePage() {
           <div className="mt-8 flex justify-center">
             <Link
               to="/auth/register"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand-700/20 transition-all hover:-translate-y-0.5 hover:bg-brand-500"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-black shadow-lg shadow-brand-700/20 transition-all hover:-translate-y-0.5 hover:bg-brand-500"
             >
               Start practice for free
               <ArrowRight className="h-4 w-4" />

@@ -158,7 +158,7 @@ export default function NewInterviewPage() {
 
         {/* Start Button */}
         <button onClick={handleStart} disabled={loading || !selectedResume}
-          className="w-full bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-bold py-4 rounded-2xl text-lg transition-colors flex items-center justify-center gap-3">
+          className="w-full bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-black font-bold py-4 rounded-2xl text-lg transition-colors flex items-center justify-center gap-3">
           {loading ? (
             <>
               <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">

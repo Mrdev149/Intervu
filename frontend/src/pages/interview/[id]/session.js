@@ -218,7 +218,7 @@ export default function InterviewSessionPage() {
             <p className="text-slate-500 text-sm mb-8 max-w-sm">You have 2 minutes per question. AI evaluates each answer in real time.</p>
             <div className="w-full max-w-xs space-y-3">
               <button onClick={startInterview}
-                className="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-2xl text-lg transition-colors">
+                className="w-full bg-brand-600 hover:bg-brand-700 text-black font-bold py-4 rounded-2xl text-lg transition-colors">
                 Start Interview
               </button>
             </div>
@@ -260,7 +260,7 @@ export default function InterviewSessionPage() {
 
                     {!recorder.isRecording && !recorder.audioBlob ? (
                       <button onClick={recorder.startRecording}
-                        className="w-24 h-24 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex flex-col items-center justify-center gap-1.5 transition-all hover:scale-105 mx-auto mb-4">
+                        className="w-24 h-24 rounded-full bg-brand-600 hover:bg-brand-700 text-black flex flex-col items-center justify-center gap-1.5 transition-all hover:scale-105 mx-auto mb-4">
                         <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                             d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 016 0v6a3 3 0 01-3 3z" />
@@ -287,7 +287,7 @@ export default function InterviewSessionPage() {
                             Re-record
                           </button>
                           <button onClick={submitVoiceAnswer} disabled={submitting}
-                            className="px-6 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl transition-colors flex items-center gap-2">
+                            className="px-6 py-2 bg-brand-600 hover:bg-brand-700 text-black text-sm font-semibold rounded-xl transition-colors flex items-center gap-2">
                             {submitting ? (
                               <><svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg> Transcribing…</>
                             ) : 'Submit Recording'}
@@ -356,7 +356,7 @@ export default function InterviewSessionPage() {
             )}
 
             <button onClick={goToNext}
-              className="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-2xl transition-colors">
+              className="w-full bg-brand-600 hover:bg-brand-700 text-black font-bold py-4 rounded-2xl transition-colors">
               {qIndex + 1 >= totalQs ? 'Complete Interview' : `Next Question (${qIndex + 2}/${totalQs})`}
             </button>
           </div>

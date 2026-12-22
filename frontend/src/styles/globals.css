@@ -27,7 +27,7 @@ h1, h2, h3, h4, h5 {
 ::-webkit-scrollbar       { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: #050505; }
 ::-webkit-scrollbar-thumb { background: #242424; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #3f42cf; }
+::-webkit-scrollbar-thumb:hover { background: #c8ff00; }
 
 /* Waveform bars animation */
 .waveform-bar {

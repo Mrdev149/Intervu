@@ -111,10 +111,10 @@ export default function DashboardPage() {
                 <Tooltip
                   contentStyle={{ background: '#0d0d0d', border: '1px solid #242424', borderRadius: 8 }}
                   labelStyle={{ color: '#94a3b8' }}
-                  itemStyle={{ color: '#6171f3' }}
+                  itemStyle={{ color: '#c8ff00' }}
                 />
-                <Line type="monotone" dataKey="score" stroke="#6171f3" strokeWidth={2.5}
-                  dot={{ fill: '#6171f3', strokeWidth: 0, r: 4 }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="score" stroke="#c8ff00" strokeWidth={2.5}
+                  dot={{ fill: '#c8ff00', strokeWidth: 0, r: 4 }} activeDot={{ r: 6 }} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
@@ -132,7 +132,7 @@ export default function DashboardPage() {
           </div>
           <div className="space-y-3">
             <Link to="/interview/new"
-              className="flex items-center justify-between w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-3.5 rounded-xl transition-colors">
+              className="flex items-center justify-between w-full bg-brand-600 hover:bg-brand-700 text-black font-semibold px-5 py-3.5 rounded-xl transition-colors">
               <span>Start New Interview</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
