@@ -20,7 +20,7 @@ export default function Layout({ children }) {
   const handleLogout = () => {
     logout();
     toast.success('Signed out');
-    navigate('/auth/login');
+    navigate('/', { replace: true });
   };
 
   return (

@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 export default function ProfilePage() {
   const { user, updateUser } = useAuth();
-  const [form, setForm]       = useState({ name: user?.name || '', preferredLanguage: user?.preferredLanguage || 'en-US', voiceEnabled: user?.voiceEnabled ?? true });
+  const [form, setForm]       = useState({ name: user?.name || '', preferredLanguage: user?.preferredLanguage || 'en-US' });
   const [saving, setSaving]   = useState(false);
 
   const handleSave = async () => {
@@ -62,17 +62,6 @@ export default function ProfilePage() {
               <option value="en-GB">English (UK)</option>
               <option value="en-IN">English (India)</option>
             </select>
-          </div>
-
-          <div className="flex items-center justify-between p-4 bg-surface rounded-xl border border-surface-border">
-            <div>
-              <p className="text-sm font-medium text-slate-200">Voice Mode</p>
-              <p className="text-xs text-slate-500">Enable text-to-speech for questions</p>
-            </div>
-            <button onClick={() => setForm({ ...form, voiceEnabled: !form.voiceEnabled })}
-              className={`w-12 h-6 rounded-full transition-colors relative ${form.voiceEnabled ? 'bg-brand-600' : 'bg-surface-border'}`}>
-              <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${form.voiceEnabled ? 'translate-x-7' : 'translate-x-1'}`} />
-            </button>
           </div>
 
           <button onClick={handleSave} disabled={saving}

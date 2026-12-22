@@ -76,7 +76,7 @@ export default function ResumePage() {
     <div className="p-6 md:p-8 max-w-4xl mx-auto">
       <div className="mb-8">
         <h1 className="text-3xl font-display font-bold text-white">Resumes</h1>
-        <p className="text-slate-400 mt-1">Upload your resume to generate personalized interview questions.</p>
+        <p className="text-slate-400 mt-1">Upload a new resume</p>
       </div>
 
       {/* Upload Zone */}
