@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { resumeAPI, interviewAPI } from '../../utils/api';
 import toast from 'react-hot-toast';
 import clsx from 'clsx';
@@ -73,7 +73,7 @@ export default function NewInterviewPage() {
           {resumes.length === 0 ? (
             <div className="text-center py-6">
               <p className="text-slate-500 text-sm mb-3">No processed resumes found.</p>
-              <a href="/resume" className="text-brand-400 text-sm hover:underline">Upload a resume first →</a>
+              <Link to="/resume" className="text-brand-400 text-sm hover:underline">Upload a resume first →</Link>
             </div>
           ) : (
             <div className="space-y-2">

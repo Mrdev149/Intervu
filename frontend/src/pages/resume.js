@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { useDropzone } from 'react-dropzone';
 import { resumeAPI } from '../utils/api';
 import toast from 'react-hot-toast';
@@ -157,10 +158,10 @@ export default function ResumePage() {
               {/* Actions */}
               <div className="flex items-center gap-2 flex-shrink-0">
                 {resume.isProcessed && (
-                  <a href={`/interview/new?resumeId=${resume._id}`}
+                  <Link to={`/interview/new?resumeId=${resume._id}`}
                     className="text-xs bg-brand-600/20 text-brand-400 hover:bg-brand-600/30 px-3 py-1.5 rounded-lg transition-colors font-medium">
                     Use for Interview
-                  </a>
+                  </Link>
                 )}
                 <button onClick={() => handleDelete(resume._id)}
                   className="text-slate-500 hover:text-red-400 transition-colors p-1.5 rounded-lg hover:bg-red-400/10">
