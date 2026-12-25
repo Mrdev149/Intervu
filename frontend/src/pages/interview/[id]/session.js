@@ -15,8 +15,6 @@ export default function InterviewSessionPage() {
   const [interview, setInterview]   = useState(null);
   const [currentQ, setCurrentQ]     = useState(null);
   const [qIndex, setQIndex]         = useState(0);
-  const [transcription, setTranscription] = useState('');
-  const [evaluation, setEvaluation] = useState(null);
   const [phase, setPhase]           = useState('loading');
   const [submitting, setSubmitting] = useState(false);
   const [tabWarning, setTabWarning] = useState(null);
@@ -70,8 +68,6 @@ export default function InterviewSessionPage() {
 
   const loadQuestion = useCallback(async (idx) => {
     setPhase('question');
-    setEvaluation(null);
-    setTranscription('');
     // Reset recorder without calling hook methods in dep array
     recorder.reset();
     tts.cancel();
@@ -110,6 +106,11 @@ export default function InterviewSessionPage() {
     }
   };
 
+  const startRecording = async () => {
+    tts.cancel();
+    await recorder.startRecording();
+  };
+
   const submitVoiceAnswer = async () => {
     if (!recorder.audioBlob) return toast.error('No recording found');
     clearInterval(timerRef.current);
@@ -122,10 +123,8 @@ export default function InterviewSessionPage() {
     formData.append('timeTaken',     120 - timeLeft);
 
     try {
-      const res = await interviewAPI.submitAudio(id, formData);
-      setTranscription(res.data.transcription || '');
-      setEvaluation(res.data.evaluation);
-      setPhase('evaluated');
+      await interviewAPI.submitAudio(id, formData);
+      await goToNext();
     } catch (err) {
       toast.error(err.response?.data?.error || 'Failed to process audio');
     } finally {
@@ -169,7 +168,6 @@ export default function InterviewSessionPage() {
   const totalQs    = interview?.questions?.length || 0;
   const progress   = totalQs > 0 ? (qIndex / totalQs) * 100 : 0;
   const timerColor = timeLeft <= 30 ? 'text-red-400' : timeLeft <= 60 ? 'text-amber-400' : 'text-slate-400';
-  const scoreColor = (s) => s >= 7 ? 'text-green-400' : s >= 4 ? 'text-amber-400' : 'text-red-400';
 
   return (
     <div className="min-h-screen bg-surface flex flex-col">
@@ -215,7 +213,7 @@ export default function InterviewSessionPage() {
             <div className="w-20 h-20 rounded-3xl bg-brand-600/20 flex items-center justify-center mb-6 text-sm font-semibold text-brand-400">Interview</div>
             <h2 className="text-3xl font-display font-bold text-white mb-2">Ready to Begin?</h2>
             <p className="text-slate-400 mb-1">{totalQs} questions · {interview?.difficulty} difficulty · {interview?.interviewType}</p>
-            <p className="text-slate-500 text-sm mb-8 max-w-sm">You have 2 minutes per question. AI evaluates each answer in real time.</p>
+            <p className="text-slate-500 text-sm mb-8 max-w-sm">You have 2 minutes per question. Your score will be shown after the interview.</p>
             <div className="w-full max-w-xs space-y-3">
               <button onClick={startInterview}
                 className="w-full bg-brand-600 hover:bg-brand-700 text-black font-bold py-4 rounded-2xl text-lg transition-colors">
@@ -259,7 +257,7 @@ export default function InterviewSessionPage() {
                     )}
 
                     {!recorder.isRecording && !recorder.audioBlob ? (
-                      <button onClick={recorder.startRecording}
+                      <button onClick={startRecording}
                         className="w-24 h-24 rounded-full bg-brand-600 hover:bg-brand-700 text-black flex flex-col items-center justify-center gap-1.5 transition-all hover:scale-105 mx-auto mb-4">
                         <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
@@ -304,63 +302,6 @@ export default function InterviewSessionPage() {
           </div>
         )}
 
-        {/* ── EVALUATED ── */}
-        {phase === 'evaluated' && evaluation && (
-          <div className="animate-slide-up">
-            <div className="text-center mb-5">
-              <p className={clsx('text-5xl font-display font-bold mb-1', scoreColor(evaluation.score))}>
-                {evaluation.score}/10
-              </p>
-              <p className="text-slate-400 text-sm">Question Score</p>
-            </div>
-
-            <div className="bg-surface-card border border-surface-border rounded-2xl p-6 mb-4">
-              <div className="grid grid-cols-3 gap-4 mb-5">
-                {[['Relevance', evaluation.relevance], ['Depth', evaluation.depth], ['Clarity', evaluation.clarity]].map(([label, val]) => (
-                  <div key={label} className="text-center">
-                    <p className={clsx('text-xl font-bold font-display', scoreColor(val))}>{val}/10</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{label}</p>
-                  </div>
-                ))}
-              </div>
-
-              <p className="text-slate-300 text-sm leading-relaxed mb-4">{evaluation.feedback}</p>
-
-              {evaluation.strengths?.length > 0 && (
-                <div className="mb-3">
-                  <p className="text-xs font-semibold text-green-400 mb-1.5">Strengths</p>
-                  <ul className="space-y-1">
-                    {evaluation.strengths.map((s, i) => (
-                      <li key={i} className="text-xs text-slate-400 flex gap-2"><span className="text-green-500">•</span>{s}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {evaluation.improvements?.length > 0 && (
-                <div>
-                  <p className="text-xs font-semibold text-amber-400 mb-1.5">↑ Improvements</p>
-                  <ul className="space-y-1">
-                    {evaluation.improvements.map((s, i) => (
-                      <li key={i} className="text-xs text-slate-400 flex gap-2"><span className="text-amber-500">•</span>{s}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
-            {transcription && (
-              <div className="bg-surface-card border border-surface-border rounded-xl p-4 mb-4">
-                <p className="text-xs text-slate-500 mb-1.5 font-medium">Your Answer</p>
-                <p className="text-sm text-slate-300 leading-relaxed">{transcription}</p>
-              </div>
-            )}
-
-            <button onClick={goToNext}
-              className="w-full bg-brand-600 hover:bg-brand-700 text-black font-bold py-4 rounded-2xl transition-colors">
-              {qIndex + 1 >= totalQs ? 'Complete Interview' : `Next Question (${qIndex + 2}/${totalQs})`}
-            </button>
-          </div>
-        )}
       </div>
     </div>
   );
